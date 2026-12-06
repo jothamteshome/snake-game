@@ -4,13 +4,23 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   deploy:
-    uses: jothamteshome/infra-hub/.github/workflows/deploy-static-site.yml@deploy-static-site-latest
+    uses: jothamteshome/infra/.github/workflows/deploy-static-site.yml@deploy-static-site-latest
     permissions:
       id-token: write
       contents: read
+    with:
+      content_security_policy: >-
+        default-src 'self';
+        img-src 'self' data:;
+        style-src 'self';
+        object-src 'none';
+        base-uri 'self';
+        form-action 'self';
+        frame-ancestors 'none'
 
     secrets:
       AWS_STATIC_SITE_ROLE_TO_ASSUME: ${{ secrets.AWS_STATIC_SITE_ROLE_TO_ASSUME }}
